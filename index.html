@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benvenuta, Dottoressa</title>
+<meta name="description" content="Per Anna, il giorno della laurea.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{ --ink:#14122B; --paper:#FFF8EC; --red:#E63946; --gold:#F6B93B; }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--ink);color:#fff;font-family:"Instrument Sans",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;margin:0;line-height:.95;letter-spacing:-.02em}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  svg{display:block}
+
+  /* ---------- Terminale ---------- */
+  #boot{position:fixed;inset:0;background:#07080F;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;transition:opacity .6s ease}
+  #boot.hide{opacity:0;pointer-events:none}
+  #boot pre{margin:0;font-family:"JetBrains Mono",monospace;font-size:clamp(13px,3.6vw,16px);color:#9FE3B4;white-space:pre-wrap;max-width:560px;width:100%}
+  #boot .ok{color:var(--gold)}
+  .cursor{display:inline-block;width:.6em;background:#9FE3B4;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  #skip{position:absolute;bottom:24px;right:24px;background:none;border:0;color:#9A9BB5;font-family:"JetBrains Mono",monospace;font-size:13px;padding:12px}
+
+  /* ---------- Hero fumetto ---------- */
+  .hero{position:relative;min-height:100svh;background:var(--gold);color:var(--ink);overflow:hidden;display:flex;align-items:center}
+  .hero .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(20,18,43,.18) 22%,transparent 24%);background-size:16px 16px}
+  .hero .burst{position:absolute;width:150vmax;height:150vmax;left:50%;top:50%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.28) 0 6deg,transparent 6deg 18deg);animation:spin 80s linear infinite}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .hero .inner{position:relative;display:grid;gap:24px;padding:60px 22px;width:100%}
+  .hero .cap{width:min(240px,55vw);filter:drop-shadow(6px 8px 0 var(--ink))}
+  .hero .tag404{font-family:"JetBrains Mono",monospace;font-size:14px;background:var(--ink);color:#fff;padding:6px 12px;border-radius:6px;justify-self:start}
+  .hero .tag404 s{color:var(--gold)}
+  .hero h1{font-size:clamp(58px,15vw,170px);font-weight:800;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:7px 7px 0 var(--ink)}
+  .hero p{font-size:clamp(17px,4.2vw,22px);max-width:540px;margin:0;font-weight:500}
+  .pow{position:absolute;right:4%;top:9%;width:clamp(120px,24vw,230px);transform:rotate(10deg)}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:14px 26px;font-weight:700;font-size:17px;min-height:52px;box-shadow:5px 5px 0 var(--ink);transition:transform .12s ease,box-shadow .12s ease;justify-self:start}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+  .btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+
+  /* ---------- Mondi ---------- */
+  .world{position:relative;padding:clamp(64px,10vw,120px) 0;overflow:hidden}
+  .world .inner{display:grid;gap:clamp(28px,5vw,64px);align-items:center}
+  @media (min-width:860px){
+    .world .inner{grid-template-columns:1.1fr 1fr}
+    .world.flip .art{order:2}
+  }
+  .art svg{width:100%;height:auto;border-radius:28px}
+  .from{font-size:15px;font-weight:600;opacity:.8;margin-bottom:14px}
+  .world h2{font-size:clamp(42px,8vw,84px);font-weight:800;margin-bottom:20px}
+  .world p{font-size:clamp(17px,2.3vw,19px);max-width:460px;margin:0;opacity:.92}
+
+  .w-spider{background:#0F1838}
+  .w-spider h2{color:#FF5A66}
+  .w-iron{background:#7A0F14}
+  .w-iron h2{color:var(--gold)}
+  .w-magic{background:#22183F}
+  .w-magic h2{color:#F3D27A;font-style:italic}
+  .w-food{background:#FFC94A;color:var(--ink)}
+  .w-food h2{color:#C2410C}
+  .w-dance{background:#FF8FB8;color:var(--ink)}
+  .w-dance h2{color:#5B1035}
+  .w-cinema{background:#0D0D14}
+  .w-cinema h2{color:#fff}
+  .w-checco{background:#1E7FC2}
+  .w-checco h2{color:#fff;text-shadow:4px 4px 0 #0E4E7D}
+
+  /* ---------- Giochi ---------- */
+  .play{background:var(--paper);color:var(--ink);padding:clamp(64px,10vw,110px) 0}
+  .play h2{font-size:clamp(40px,8vw,76px);font-weight:800;margin-bottom:12px}
+  .play .lead{font-size:18px;max-width:560px;margin:0 0 30px}
+  .machine{background:#fff;border:3px solid var(--ink);border-radius:24px;box-shadow:8px 8px 0 var(--ink);padding:clamp(24px,5vw,44px);text-align:center}
+  .fate{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(26px,6vw,44px);line-height:1.05;min-height:2.3em;display:flex;align-items:center;justify-content:center;margin:6px 0 24px;color:#5B2BA6}
+  .fate.pop{animation:pop .35s ease}
+  @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .machine .btn{justify-self:center}
+
+
+  /* ---------- Lettera ---------- */
+  .letter-sec{background:#2B1D4F;padding:clamp(64px,10vw,110px) 0}
+  .letter{max-width:680px;margin:0 auto;background:var(--paper);color:#26211A;border-radius:6px;padding:clamp(28px,6vw,60px);font-size:clamp(17px,4vw,19px);line-height:1.8;transform:rotate(-1deg);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);position:relative}
+  .letter::before{content:"";position:absolute;top:-16px;left:50%;width:120px;height:32px;background:rgba(246,185,59,.85);transform:translateX(-50%) rotate(2deg)}
+  .letter h2{font-size:clamp(36px,7vw,56px);font-weight:800;margin-bottom:20px;color:var(--red)}
+  .letter p{margin:0 0 16px}
+  .firma{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;margin-top:24px}
+
+  /* ---------- Titoli di coda ---------- */
+  .credits{background:#000;text-align:center;padding:100px 0 130px}
+  .credits h2{font-size:clamp(34px,7vw,60px);font-weight:800;margin-bottom:26px}
+  .roll{color:#B7B6C8;font-size:16px;line-height:2.1}
+  .roll b{color:#fff}
+  .credits .hint{color:#B7B6C8;margin:44px 0 18px}
+  .credits .btn{background:#fff;color:var(--ink);border-color:#fff;box-shadow:5px 5px 0 var(--gold)}
+  .secret{display:none;margin:34px auto 0;max-width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(26px,6vw,40px);line-height:1.1;color:var(--gold)}
+  .secret.show{display:block;animation:pop .5s ease}
+
+
+  #pc{position:fixed;inset:0;z-index:45;background:#05050C;display:flex;align-items:center;justify-content:center;padding:24px;animation:fadein .6s ease}
+  #pc[hidden]{display:none}
+  @keyframes fadein{from{opacity:0}to{opacity:1}}
+  .pc-stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 70% 20%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 80%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 85% 65%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 10% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 60% 50%,#fff 50%,transparent 51%);opacity:.6;animation:twinkle 4s ease-in-out infinite alternate}
+  @keyframes twinkle{to{opacity:.25}}
+  .pc-inner{position:relative;max-width:620px;width:100%;text-align:center}
+  #pcCode{font-family:"JetBrains Mono",monospace;font-size:clamp(14px,3.8vw,18px);color:#9FE3B4;text-align:left;white-space:pre-wrap;margin:0 0 30px;min-height:7em}
+  #pcCode .out{color:var(--gold)}
+  .pc-final{opacity:0;transform:scale(.92);transition:opacity .8s ease,transform .8s ease}
+  .pc-final.show{opacity:1;transform:none}
+  .pc-big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(44px,11vw,88px);line-height:.95;color:#fff;text-shadow:0 0 30px rgba(246,185,59,.55),5px 5px 0 var(--red)}
+  .pc-final p{font-size:clamp(18px,4.5vw,22px);color:#E9E6F5;margin:24px 0 30px}
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="boot" aria-hidden="true">
+  <pre id="bootText"></pre>
+  <button id="skip" type="button">salta</button>
+</div>
+<canvas id="confetti"></canvas>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="burst" aria-hidden="true"></div>
+  <div class="dots" aria-hidden="true"></div>
+
+  <svg class="pow" viewBox="0 0 200 200" aria-hidden="true">
+    <path d="M100 6l16 40 40-22-10 44 46 6-38 26 32 34-46-4 4 46-38-28-26 40-12-46-44 14 22-40-40-22 44-12-18-42 42 18z" fill="#E63946" stroke="#14122B" stroke-width="6" stroke-linejoin="round"/>
+    <text x="100" y="96" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="40" fill="#fff" stroke="#14122B" stroke-width="2">180</text>
+    <text x="100" y="130" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="30" fill="#fff" stroke="#14122B" stroke-width="1.5">CFU!</text>
+  </svg>
+
+  <div class="wrap inner">
+    <svg class="cap" viewBox="0 0 240 170" aria-hidden="true">
+      <path d="M120 10 232 58 120 106 8 58Z" fill="#14122B"/>
+      <path d="M56 80v42c0 18 128 18 128 0V80l-64 27Z" fill="#2B2850"/>
+      <path d="M120 58 196 76v52" fill="none" stroke="#F6B93B" stroke-width="5" stroke-linecap="round"/>
+      <path d="M188 128h16l4 30h-24Z" fill="#F6B93B"/>
+      <circle cx="120" cy="58" r="7" fill="#F6B93B"/>
+    </svg>
+    <span class="tag404">404: <s>Studentessa</s> not found</span>
+    <h1>Dottoressa<br>Anna!</h1>
+    <p>Informatica Applicata &amp; Data Analytics, Università di Cagliari. Hai decifrato il link: benvenuta nel tuo multiverso.</p>
+    <button class="btn" id="party" type="button">Lancia i coriandoli</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= SPIDER-MAN ================= -->
+<section class="world w-spider">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Città di notte con una grande ragnatela">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A5E"/><stop offset="1" stop-color="#3B2A6B"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#sky1)"/>
+        <circle cx="300" cy="70" r="34" fill="#FFF1C9"/>
+        <circle cx="290" cy="62" r="6" fill="#F2DFA8"/><circle cx="312" cy="80" r="4" fill="#F2DFA8"/>
+        <g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="1.5"/><circle cx="140" cy="25" r="1.2"/><circle cx="210" cy="55" r="1.5"/><circle cx="360" cy="140" r="1.2"/><circle cx="250" cy="20" r="1"/></g>
+        <g fill="#0B1230">
+          <rect x="0" y="170" width="48" height="130"/><rect x="44" y="130" width="40" height="170"/><rect x="80" y="190" width="36" height="110"/>
+          <rect x="112" y="110" width="44" height="190"/><rect x="152" y="160" width="40" height="140"/><rect x="188" y="90" width="50" height="210"/>
+          <rect x="234" y="150" width="38" height="150"/><rect x="268" y="120" width="46" height="180"/><rect x="310" y="175" width="40" height="125"/><rect x="346" y="140" width="54" height="160"/>
+          <rect x="206" y="70" width="14" height="22"/><rect x="211" y="52" width="4" height="20"/>
+        </g>
+        <g fill="#F6D06B">
+          <rect x="52" y="142" width="6" height="8"/><rect x="66" y="160" width="6" height="8"/><rect x="120" y="124" width="6" height="8"/><rect x="138" y="150" width="6" height="8"/><rect x="120" y="180" width="6" height="8"/>
+          <rect x="198" y="104" width="6" height="8"/><rect x="220" y="130" width="6" height="8"/><rect x="198" y="160" width="6" height="8"/><rect x="276" y="134" width="6" height="8"/><rect x="296" y="160" width="6" height="8"/>
+          <rect x="356" y="156" width="6" height="8"/><rect x="376" y="186" width="6" height="8"/><rect x="160" y="176" width="6" height="8"/><rect x="242" y="168" width="6" height="8"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="1.6" opacity=".9">
+          <path d="M0 0 L190 0 M0 0 L170 70 M0 0 L120 130 M0 0 L60 170 M0 0 L0 190"/>
+          <path d="M40 0 Q34 14 37 15 Q28 22 26 26 Q16 30 14 36 Q2 38 0 40"/>
+          <path d="M85 0 Q74 26 79 32 Q60 46 56 56 Q36 66 30 78 Q8 82 0 86"/>
+          <path d="M135 0 Q118 40 124 50 Q96 72 88 88 Q58 104 46 118 Q14 124 0 132"/>
+          <path d="M185 0 Q162 54 168 68 Q132 98 120 128 Q80 146 60 168 Q22 176 0 186"/>
+        </g>
+        <path d="M150 0V96" stroke="#fff" stroke-width="1.4"/>
+        <g transform="translate(150 106)"><ellipse rx="9" ry="11" fill="#E63946"/><circle cy="-12" r="6" fill="#E63946"/>
+          <g stroke="#E63946" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M-8-4-20-12M-8 2-22 2M-8 8-18 18M8-4 20-12M8 2 22 2M8 8 18 18"/></g></g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo di Spider-Man</div>
+      <h2>Senso di ragno: attivo</h2>
+      <p>Per anni hai fiutato i bug prima ancora che comparissero, saltando da un esame all'altro come tra i grattacieli. Da oggi il tuo senso di ragno ha anche un titolo ufficiale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IRON MAN ================= -->
+<section class="world w-iron flip">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Laboratorio high-tech con ologrammi dorati">
+        <rect width="400" height="300" fill="#2A0507"/>
+        <g stroke="#F6B93B" stroke-opacity=".18"><path d="M0 230H400M0 260H400M0 290H400"/><path d="M200 230 40 300M200 230 120 300M200 230 280 300M200 230 360 300"/></g>
+        <g transform="translate(200 128)" fill="none">
+          <circle r="98" stroke="#F6B93B" stroke-opacity=".25" stroke-width="2"/>
+          <circle r="86" stroke="#F6B93B" stroke-width="3" stroke-dasharray="4 10"/>
+          <circle r="70" stroke="#FFD98A" stroke-width="2" stroke-dasharray="60 20"/>
+          <circle r="52" stroke="#F6B93B" stroke-width="6"/>
+          <circle r="34" fill="#9BE8FF" fill-opacity=".25" stroke="#BDF2FF" stroke-width="3"/>
+          <circle r="16" fill="#E9FBFF"/>
+          <g stroke="#BDF2FF" stroke-width="3"><path d="M0-34V-52M0 34V52M-34 0H-52M34 0H52M-24-24-37-37M24 24 37 37M-24 24-37 37M24-24 37-37"/></g>
+        </g>
+        <g fill="#F6B93B" font-family="JetBrains Mono, monospace" font-size="10">
+          <text x="20" y="34">SISTEMA: LAUREA</text><text x="20" y="50" fill="#FFD98A">ARMATURA  100%</text>
+          <text x="300" y="34">CFU 180/180</text><text x="300" y="50" fill="#FFD98A">STATUS: OK</text>
+        </g>
+        <rect x="20" y="58" width="80" height="6" rx="3" fill="#F6B93B" fill-opacity=".25"/><rect x="20" y="58" width="80" height="6" rx="3" fill="#F6B93B"/>
+        <g transform="translate(330 250) rotate(-35)"><rect x="-6" y="-40" width="12" height="60" rx="5" fill="#C9C9D6"/><path d="M-16-50a16 16 0 1 0 32 0l-8 0v10h-16v-10z" fill="#C9C9D6"/></g>
+        <g fill="#FFD98A"><circle cx="70" cy="230" r="2"/><circle cx="84" cy="220" r="1.5"/><circle cx="60" cy="214" r="1.5"/><circle cx="350" cy="190" r="2"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo di Iron Man</div>
+      <h2>Armatura completata</h2>
+      <p>Tony costruiva armature in un garage, tu hai costruito una laurea tra lezioni, progetti e notti al pc. Sistemi al 100%, versione finale installata: Dottoressa.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HARRY POTTER ================= -->
+<section class="world w-magic">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Castello di notte con candele fluttuanti e una bacchetta magica">
+        <defs><linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#140E2E"/><stop offset="1" stop-color="#3F2C77"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#sky3)"/>
+        <path d="M330 40a28 28 0 1 0 20 46 24 24 0 1 1-20-46z" fill="#F3E3B0"/>
+        <g fill="#fff"><circle cx="40" cy="30" r="1.4"/><circle cx="90" cy="70" r="1"/><circle cx="160" cy="20" r="1.4"/><circle cx="260" cy="44" r="1"/><circle cx="380" cy="120" r="1.4"/><circle cx="220" cy="90" r="1"/></g>
+        <path d="M0 260 Q100 210 200 230 T400 240V300H0Z" fill="#1A1233"/>
+        <g fill="#0F0A22">
+          <rect x="120" y="150" width="160" height="90"/>
+          <rect x="100" y="120" width="30" height="120"/><path d="M96 122 115 70 134 122Z"/>
+          <rect x="270" y="110" width="32" height="130"/><path d="M266 112 286 56 306 112Z"/>
+          <rect x="180" y="100" width="40" height="70"/><path d="M174 102 200 40 226 102Z"/>
+          <rect x="140" y="132" width="22" height="30"/><path d="M137 134 151 104 165 134Z"/>
+          <rect x="236" y="128" width="22" height="34"/><path d="M233 130 247 98 261 130Z"/>
+        </g>
+        <g fill="#F6C75B"><rect x="110" y="140" width="8" height="12" rx="4"/><rect x="282" y="132" width="8" height="12" rx="4"/><rect x="196" y="118" width="8" height="14" rx="4"/><rect x="150" y="180" width="8" height="12" rx="4"/><rect x="190" y="190" width="8" height="12" rx="4"/><rect x="236" y="180" width="8" height="12" rx="4"/></g>
+        <g>
+          <g transform="translate(60 120)"><rect x="-4" y="0" width="8" height="26" fill="#F7EFD9"/><path d="M0-12c5 6 4 11 0 12-4-1-5-6 0-12z" fill="#FFB43B"/></g>
+          <g transform="translate(340 170)"><rect x="-4" y="0" width="8" height="22" fill="#F7EFD9"/><path d="M0-12c5 6 4 11 0 12-4-1-5-6 0-12z" fill="#FFB43B"/></g>
+          <g transform="translate(36 200)"><rect x="-4" y="0" width="8" height="24" fill="#F7EFD9"/><path d="M0-12c5 6 4 11 0 12-4-1-5-6 0-12z" fill="#FFB43B"/></g>
+          <g transform="translate(372 72)"><rect x="-4" y="0" width="8" height="20" fill="#F7EFD9"/><path d="M0-12c5 6 4 11 0 12-4-1-5-6 0-12z" fill="#FFB43B"/></g>
+        </g>
+        <path d="M250 280 330 214" stroke="#6B4423" stroke-width="7" stroke-linecap="round"/>
+        <path d="M250 280 270 263" stroke="#4A2E16" stroke-width="9" stroke-linecap="round"/>
+        <path d="M334 210 Q300 160 240 150 Q190 140 160 90" fill="none" stroke="#F3D27A" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+        <g fill="#FFE9A6"><path d="M336 196l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M240 142l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M162 84l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo di Harry Potter</div>
+      <h2>Laureatio Maxima!</h2>
+      <p>Nessun cappello ha dovuto pensarci su: casa Data Analytics, con lode. Pozioni sostituite da Python, incantesimi da query SQL, e la magia ha funzionato lo stesso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CIBO D'ASPORTO ================= -->
+<section class="world w-food flip">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Pizza, sushi e scatola di noodles d'asporto">
+        <rect width="400" height="300" fill="#FFF1C2"/>
+        <circle cx="200" cy="150" r="128" fill="#FFE08A"/>
+        <g transform="translate(110 168) rotate(-12)">
+          <path d="M-62-70 62-70 0 80Z" fill="#F7C25B"/>
+          <path d="M-70-78 70-78 66-62-66-62Z" fill="#C8792F"/>
+          <path d="M-56-62 56-62 0 70Z" fill="#E8492E" opacity=".9"/>
+          <path d="M-50-60 50-60 30-20 0 40-30-10Z" fill="#FFD66B" opacity=".9"/>
+          <g fill="#B32222"><circle cx="-22" cy="-40" r="10"/><circle cx="18" cy="-34" r="10"/><circle cx="-2" cy="2" r="9"/></g>
+          <g fill="#3B8B3B"><circle cx="20" cy="-6" r="4"/><circle cx="-26" cy="-14" r="4"/></g>
+        </g>
+        <g transform="translate(286 98)">
+          <path d="M-46-30 46-30 36 54-36 54Z" fill="#fff" stroke="#14122B" stroke-width="3"/>
+          <path d="M-46-30 46-30 40-14-40-14Z" fill="#E63946"/>
+          <path d="M-20-30Q0-74 20-30" fill="none" stroke="#14122B" stroke-width="3"/>
+          <path d="M-12 12q12-12 24 0" stroke="#E63946" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M14-40 40-92M24-36 56-84" stroke="#B5763C" stroke-width="5" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(290 220)">
+          <ellipse cx="0" cy="18" rx="80" ry="14" fill="#E0B44A" opacity=".5"/>
+          <g transform="translate(-38 0)"><rect x="-26" y="-14" width="52" height="30" rx="12" fill="#fff"/><path d="M-26-8q26-16 52 0v6h-52z" fill="#FF8A5B"/><path d="M-22-6q22-8 44 0" stroke="#fff" stroke-width="2" fill="none"/><rect x="-6" y="-14" width="12" height="30" fill="#1F3B2F"/></g>
+          <g transform="translate(30 0)"><circle r="22" fill="#1F3B2F"/><circle r="16" fill="#fff"/><circle r="8" fill="#FF8A5B"/></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo del cibo d'asporto</div>
+      <h2>Ordine confermato</h2>
+      <p>Pizza, sushi o noodles: tra un esame e l'altro i rider ormai conoscevano la strada a memoria. Migliaia di ordini, zero consegne sbagliate. E oggi l'ordine più importante è arrivato: una laurea, consegnata a domicilio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DANZA ================= -->
+<section class="world w-dance">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Palco con riflettore, scarpette da punta e note musicali">
+        <rect width="400" height="300" fill="#3A0D26"/>
+        <path d="M0 0H400V40Q300 70 200 40T0 40Z" fill="#8E1A4A"/>
+        <path d="M0 0H60V300H0ZM340 0H400V300H340Z" fill="#6E1239"/>
+        <path d="M200 0 110 250H290Z" fill="#FFE7F1" opacity=".18"/>
+        <ellipse cx="200" cy="252" rx="100" ry="20" fill="#FFE7F1" opacity=".3"/>
+        <rect y="252" width="400" height="48" fill="#24081A"/>
+        <g transform="translate(170 214) rotate(-18)">
+          <path d="M-34 10C-34-6-10-14 18-12 34-10 40 0 36 10 30 20 0 22-22 20-30 19-34 16-34 10Z" fill="#FFC2D6"/>
+          <ellipse cx="34" cy="4" rx="6" ry="8" fill="#F59BBB"/>
+          <path d="M-10-10C-16-40-40-60-60-70M0-12C10-46 0-74-14-96" stroke="#FFC2D6" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(236 222) rotate(14)">
+          <path d="M-34 10C-34-6-10-14 18-12 34-10 40 0 36 10 30 20 0 22-22 20-30 19-34 16-34 10Z" fill="#FFB0CB"/>
+          <ellipse cx="34" cy="4" rx="6" ry="8" fill="#F08AAE"/>
+          <path d="M-6-10C0-44 20-64 44-74M4-12C20-40 40-50 60-50" stroke="#FFB0CB" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </g>
+        <g fill="#FFE7F1">
+          <g transform="translate(96 96)"><ellipse rx="9" ry="7" transform="rotate(-20)"/><rect x="7" y="-40" width="3" height="40"/><path d="M10-40q14 6 10 20q0-10-10-12z"/></g>
+          <g transform="translate(300 80)"><ellipse rx="8" ry="6" transform="rotate(-20)"/><ellipse cx="28" cy="-6" rx="8" ry="6" transform="rotate(-20 28 -6)"/><rect x="6" y="-36" width="3" height="36"/><rect x="34" y="-42" width="3" height="36"/><path d="M6-36 37-42v6L9-30z"/></g>
+          <g transform="translate(316 168)"><ellipse rx="7" ry="5" transform="rotate(-20)"/><rect x="5" y="-30" width="2.5" height="30"/></g>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo della danza</div>
+      <h2>Inchino finale</h2>
+      <p>Tra esami, consegne e scadenze non hai mai perso il ritmo. Il sipario si apre, la luce è tutta per te: il pubblico è in piedi ad applaudirti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERIE TV & FILM ================= -->
+<section class="world w-cinema flip">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Popcorn, ciak, pellicola e televisore">
+        <rect width="400" height="300" fill="#1A1A26"/>
+        <g transform="translate(-20 30) rotate(-8)">
+          <rect x="0" y="0" width="460" height="54" fill="#2E2E3E"/>
+          <g fill="#1A1A26"><rect x="10" y="6" width="14" height="10" rx="2"/><rect x="40" y="6" width="14" height="10" rx="2"/><rect x="70" y="6" width="14" height="10" rx="2"/><rect x="100" y="6" width="14" height="10" rx="2"/><rect x="130" y="6" width="14" height="10" rx="2"/><rect x="160" y="6" width="14" height="10" rx="2"/><rect x="190" y="6" width="14" height="10" rx="2"/><rect x="220" y="6" width="14" height="10" rx="2"/><rect x="250" y="6" width="14" height="10" rx="2"/><rect x="280" y="6" width="14" height="10" rx="2"/><rect x="310" y="6" width="14" height="10" rx="2"/><rect x="340" y="6" width="14" height="10" rx="2"/><rect x="370" y="6" width="14" height="10" rx="2"/><rect x="400" y="6" width="14" height="10" rx="2"/>
+          <rect x="10" y="38" width="14" height="10" rx="2"/><rect x="40" y="38" width="14" height="10" rx="2"/><rect x="70" y="38" width="14" height="10" rx="2"/><rect x="100" y="38" width="14" height="10" rx="2"/><rect x="130" y="38" width="14" height="10" rx="2"/><rect x="160" y="38" width="14" height="10" rx="2"/><rect x="190" y="38" width="14" height="10" rx="2"/><rect x="220" y="38" width="14" height="10" rx="2"/><rect x="250" y="38" width="14" height="10" rx="2"/><rect x="280" y="38" width="14" height="10" rx="2"/><rect x="310" y="38" width="14" height="10" rx="2"/><rect x="340" y="38" width="14" height="10" rx="2"/><rect x="370" y="38" width="14" height="10" rx="2"/><rect x="400" y="38" width="14" height="10" rx="2"/></g>
+        </g>
+        <g transform="translate(250 120)">
+          <rect x="0" y="20" width="130" height="96" rx="14" fill="#5B8CFF"/>
+          <rect x="12" y="32" width="106" height="72" rx="8" fill="#0D0D14"/>
+          <text x="65" y="64" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13">PROSSIMO</text>
+          <text x="65" y="82" text-anchor="middle" fill="#F6B93B" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13">EPISODIO</text>
+          <path d="M45 20 30 0M85 20 100 0" stroke="#5B8CFF" stroke-width="4" stroke-linecap="round"/>
+          <rect x="20" y="116" width="14" height="10" fill="#5B8CFF"/><rect x="96" y="116" width="14" height="10" fill="#5B8CFF"/>
+        </g>
+        <g transform="translate(70 130)">
+          <g fill="#FFF6DC"><circle cx="20" cy="18" r="16"/><circle cx="44" cy="8" r="17"/><circle cx="70" cy="16" r="16"/><circle cx="32" cy="-6" r="14"/><circle cx="58" cy="-8" r="14"/><circle cx="90" cy="24" r="12"/><circle cx="4" cy="28" r="12"/></g>
+          <g fill="#F6D57A"><circle cx="40" cy="12" r="5"/><circle cx="64" cy="0" r="4"/><circle cx="20" cy="8" r="4"/></g>
+          <path d="M-2 28H96L84 150H10Z" fill="#fff"/>
+          <path d="M10 28H26L32 150H20ZM42 28H56L56 150H42ZM72 28H86L76 150H64Z" fill="#E63946"/>
+          <rect x="18" y="66" width="58" height="26" rx="6" fill="#F6B93B"/>
+          <text x="47" y="85" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="16" fill="#14122B">POP</text>
+        </g>
+        <g transform="translate(190 210) rotate(-6)">
+          <rect x="0" y="16" width="70" height="50" rx="4" fill="#2E2E3E"/>
+          <path d="M0 0H70V16H0Z" fill="#fff"/>
+          <path d="M8 0 18 16M28 0 38 16M48 0 58 16" stroke="#14122B" stroke-width="6"/>
+          <text x="35" y="48" text-anchor="middle" fill="#fff" font-family="JetBrains Mono, monospace" font-size="10">SCENA 1</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo delle serie TV e dei film</div>
+      <h2>Finale di stagione</h2>
+      <p>Tre stagioni, zero episodi filler e un colpo di scena a ogni sessione. Come ogni grande saga, questo non è un finale: è l'inizio dello spin-off.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHECCO ZALONE ================= -->
+<section class="world w-checco">
+  <div class="wrap inner">
+    <div class="art">
+      <svg viewBox="0 0 400 300" role="img" aria-label="Trulli pugliesi in autunno tra gli ulivi, con un microfono">
+        <rect width="400" height="300" fill="#C7D6E3"/>
+        <circle cx="300" cy="74" r="26" fill="#F3E2B3"/>
+        <g fill="#fff"><path d="M250 92q4-20 26-16q8-18 30-10q22-4 24 16q16 2 14 14h-104q-4-6 10-4z"/><path d="M40 70q4-14 20-12q8-14 26-6q16-2 16 12q12 2 10 10h-80q-2-4 8-4z" opacity=".9"/></g>
+        <path d="M0 170 Q100 160 200 172 T400 168V300H0Z" fill="#1E7FC2"/>
+        <path d="M0 190 Q60 182 120 192 T240 190 T400 192" stroke="#BFE7FF" stroke-width="3" fill="none"/>
+        <path d="M0 214 H400V300H0Z" fill="#8FA36A"/>
+        <g><rect x="206" y="206" width="6" height="22" fill="#6B5134"/><ellipse cx="209" cy="200" rx="22" ry="14" fill="#6E8556"/><rect x="244" y="214" width="5" height="18" fill="#6B5134"/><ellipse cx="246" cy="209" rx="16" ry="10" fill="#7C9462"/></g>
+        <g>
+          <rect x="40" y="176" width="70" height="60" fill="#fff"/><path d="M34 178 75 110 116 178Z" fill="#8C8C99"/><circle cx="75" cy="106" r="6" fill="#fff"/>
+          <path d="M44 150 106 150M50 130 100 130" stroke="#7A7A88" stroke-width="2"/>
+          <rect x="64" y="200" width="22" height="36" rx="11" fill="#1E7FC2"/>
+          <rect x="120" y="190" width="54" height="46" fill="#fff"/><path d="M114 192 147 140 180 192Z" fill="#9A9AA6"/><circle cx="147" cy="136" r="5" fill="#fff"/>
+          <rect x="138" y="210" width="18" height="26" rx="9" fill="#1E7FC2"/>
+        </g>
+        <g transform="translate(300 150)">
+          <rect x="-4" y="40" width="8" height="74" fill="#2B2B38"/>
+          <path d="M-26 116h52" stroke="#2B2B38" stroke-width="8" stroke-linecap="round"/>
+          <rect x="-16" y="-10" width="32" height="54" rx="16" fill="#3A3A4A"/>
+          <g stroke="#6A6A80" stroke-width="2"><path d="M-12 2H12M-12 10H12M-12 18H12"/></g>
+          <path d="M-24 22a24 24 0 0 0 48 0" stroke="#2B2B38" stroke-width="5" fill="none"/>
+        </g>
+        
+      </svg>
+    </div>
+    <div>
+      <div class="from">Dal mondo di Checco Zalone</div>
+      <h2>Altro che posto fisso</h2>
+      <p>Tu ti sei presa la laurea fissa. Un microfono acceso, una sala piena e un applauso che arriva fino in Puglia: Checco approverebbe senza dubbi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SMISTAMENTO ================= -->
+<section class="play">
+  <div class="wrap">
+    <h2>E adesso, cosa farai da grande?</h2>
+    <p class="lead">L'algoritmo (rigorosamente non addestrato) ha qualche idea.</p>
+    <div class="machine">
+      <div class="fate" id="fate" aria-live="polite">Premi il pulsante e scoprilo</div>
+      <button class="btn" id="sort" type="button">Smista il mio futuro</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LETTERA ================= -->
+<section class="letter-sec">
+  <div class="wrap">
+    <!-- MODIFICA QUI: riscrivi la lettera con parole tue -->
+    <article class="letter">
+      <h2>Per te</h2>
+      <p>Cara Anna,</p>
+      <p>oggi tutti ti chiameranno Dottoressa, e te lo meriti fino all'ultima lettera. Noi però abbiamo visto anche tutto il resto: le sessioni, le notti sui progetti, le serate saltate per studiare e i momenti in cui volevi mollare e non l'hai fatto.</p>
+      <p>Siamo orgogliosissimi di te. Qualunque cosa verrà dopo, dalla prossima avventura alla prossima maratona di film, noi ci saremo. Possibilmente con il cibo d'asporto già ordinato.</p>
+      <p>Congratulazioni, Dottoressa!</p>
+      <p class="firma">I tuoi amici</p>
+    </article>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= TITOLI DI CODA ================= -->
+<footer class="credits">
+  <div class="wrap">
+    <h2>Titoli di coda</h2>
+    <div class="roll">
+      Protagonista <b>Anna Murgia</b><br>
+      Regia <b>la sua testardaggine</b><br>
+      Colonna sonora <b>tre anni di playlist da studio</b><br>
+      Catering <b>tutto il cibo d'asporto di Cagliari</b><br>
+      Con la partecipazione straordinaria di <b>tutti i tuoi amici</b>
+    </div>
+    <p class="hint">Ogni film che si rispetti ha una scena dopo i titoli di coda…</p>
+    <button class="btn" id="postcredit" type="button">Guarda la scena post-credit</button>
+
+  </div>
+</footer>
+
+
+<!-- ================= SCENA POST-CREDIT ================= -->
+<div id="pc" role="dialog" aria-modal="true" aria-label="Scena post-credit" hidden>
+  <div class="pc-stars" aria-hidden="true"></div>
+  <div class="pc-inner">
+    <pre id="pcCode"></pre>
+    <div class="pc-final" id="pcFinal">
+      <div class="pc-big">La Dottoressa<br>tornerà.</div>
+      <!-- MODIFICA QUI: la sorpresa finale -->
+      <p>…ma prima alza gli occhi dal telefono:<br>siamo tutti qui, e vogliamo abbracciarti.</p>
+      <button class="btn" id="pcClose" type="button">Torna al sito</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Terminale d'avvio ---------- */
+(function(){
+  const lines = [
+    "> avvio anna.exe ...",
+    "> verifica CFU ............ 180/180  [OK]",
+    "> tesi .................... discussa [OK]",
+    "> titolo: studentessa → dottoressa",
+    "> accesso consentito. benvenuta."
+  ];
+  const boot = document.getElementById("boot"), out = document.getElementById("bootText");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let li = 0, ci = 0, done = false, text = "";
+  function finish(){ if (done) return; done = true; boot.classList.add("hide"); setTimeout(() => { boot.remove(); confettiBurst(); }, 600); }
+  function render(){ out.innerHTML = text.replace(/\[OK\]/g, '<span class="ok">[OK]</span>') + '<span class="cursor">&nbsp;</span>'; }
+  function type(){
+    if (done) return;
+    if (li >= lines.length){ setTimeout(finish, 900); return; }
+    const line = lines[li];
+    if (ci < line.length){ text += line[ci++]; render(); setTimeout(type, 22); }
+    else { text += "\n"; li++; ci = 0; render(); setTimeout(type, 320); }
+  }
+  document.getElementById("skip").addEventListener("click", finish);
+  if (reduce){ text = lines.join("\n"); render(); setTimeout(finish, 1200); } else type();
+})();
+
+/* ---------- Coriandoli ---------- */
+const cv = document.getElementById("confetti"), cx = cv.getContext("2d");
+let parts = [], running = false;
+function sizeCanvas(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); }
+sizeCanvas(); addEventListener("resize", sizeCanvas);
+function confettiBurst(){
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colors = ["#E63946","#F6B93B","#5B8CFF","#B48CFF","#5BD6A0","#FF8FB8","#ffffff"];
+  for (let i = 0; i < 180; i++) parts.push({ x: innerWidth/2+(Math.random()-.5)*140, y: innerHeight*.4, vx:(Math.random()-.5)*15, vy:-Math.random()*15-4, w:6+Math.random()*7, h:8+Math.random()*9, r:Math.random()*Math.PI, vr:(Math.random()-.5)*.3, c:colors[i%colors.length], life:0 });
+  if (!running){ running = true; requestAnimationFrame(tick); }
+}
+function tick(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life++; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.restore(); });
+  parts = parts.filter(p => p.y < innerHeight+40 && p.life < 400);
+  if (parts.length) requestAnimationFrame(tick); else { running = false; cx.clearRect(0,0,innerWidth,innerHeight); }
+}
+document.getElementById("party").addEventListener("click", confettiBurst);
+
+/* ---------- Smistamento del futuro ---------- */
+const futures = [
+  "Data Scientist alle Stark Industries",
+  "Analista dati al Ministero della Magia",
+  "Capo delle statistiche al Daily Bugle",
+  "Coreografa di algoritmi",
+  "Critica ufficiale di serie TV, con dashboard",
+  "Sommelier del cibo d'asporto",
+  "Consulente scientifica del prossimo film di Checco",
+  "Professoressa di Pozioni... ehm, di Python"
+];
+let lastFate = -1;
+document.getElementById("sort").addEventListener("click", () => {
+  const el = document.getElementById("fate"); let i;
+  do { i = Math.floor(Math.random()*futures.length); } while (i === lastFate);
+  lastFate = i; el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); el.textContent = futures[i];
+});
+
+/* ---------- Scena post-credit ---------- */
+(function(){
+  const pc = document.getElementById("pc"), code = document.getElementById("pcCode"), fin = document.getElementById("pcFinal");
+  const script = [
+    [">>> anna.titolo", false],
+    ["'Dottoressa'", true],
+    [">>> amici.messaggio()", false],
+    ["'Siamo fierissimi di te. Ti vogliamo bene.'", true],
+    [">>> exit()", false]
+  ];
+  let started = false;
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function play(){
+    let html = "", li = 0, ci = 0;
+    (function step(){
+      if (li >= script.length){ setTimeout(() => { fin.classList.add("show"); confettiBurst(); setTimeout(confettiBurst, 900); }, 500); return; }
+      const [line, out] = script[li];
+      if (out){ html += '<span class="out">' + esc(line) + "</span>\n"; code.innerHTML = html; li++; setTimeout(step, 700); return; }
+      if (ci < line.length){ ci++; code.innerHTML = html + esc(line.slice(0, ci)) + '<span class="cursor">&nbsp;</span>'; setTimeout(step, 45); }
+      else { html += esc(line) + "\n"; li++; ci = 0; code.innerHTML = html; setTimeout(step, 450); }
+    })();
+  }
+  document.getElementById("postcredit").addEventListener("click", () => {
+    pc.hidden = false; document.body.style.overflow = "hidden";
+    if (!started){ started = true; setTimeout(play, 700); }
+    else { fin.classList.add("show"); }
+  });
+  document.getElementById("pcClose").addEventListener("click", () => { pc.hidden = true; document.body.style.overflow = ""; });
+})();
+</script>
+</body>
+</html>
